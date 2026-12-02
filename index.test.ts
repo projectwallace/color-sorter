@@ -31,8 +31,8 @@ describe('convert', () => {
 			'oklch(62.8% 0.25768330773615683 29.2338851923426)',
 		]
 
-		for (let color of colors) {
-			let converted = convert(color)
+		for (const color of colors) {
+			const converted = convert(color)
 			// Making sure most colors are mostly within the range
 			expect(
 				converted.hue >= 0 && converted.hue <= 0.01,
@@ -63,8 +63,8 @@ describe('convert', () => {
 	test.each(wide_gamut_colors)(
 		'the convert fn parses wide-gamut and CIE color spaces: %s',
 		(color) => {
-			let converted = convert(color)
-			let hue_distance = Math.min(converted.hue, 360 - converted.hue)
+			const converted = convert(color)
+			const hue_distance = Math.min(converted.hue, 360 - converted.hue)
 			expect(hue_distance, `Failed hue for '${color}', got ${converted.hue}`).toBeLessThan(0.01)
 			expect(
 				converted.saturation,
@@ -315,7 +315,7 @@ describe('color group', () => {
 			['hsl(100, 100%, 50%)', 'green'],
 			['hsl(270 52% 45%)', 'violet'],
 		]
-		for (let [color, group] of colors) {
+		for (const [color, group] of colors) {
 			expect(color_group(convert(color!))).toBe(group)
 		}
 	})
@@ -366,11 +366,11 @@ describe('color group', () => {
 			'#000',
 			'rgba(0,0,0,0.8)',
 		]
-		let authored = Object.entries(
+		const authored = Object.entries(
 			colors.reduce(
 				(acc, color) => {
-					let converted = convert(color)
-					let group = color_group(converted)
+					const converted = convert(color)
+					const group = color_group(converted)
 					if (!acc[group]) {
 						acc[group] = []
 					}

@@ -35,7 +35,7 @@ export type NormalizedColorWithAuthored = NormalizedColor & {
  * @example convert('red')
  */
 export function convert(authored: string): NormalizedColorWithAuthored {
-	let color = colordx(authored)
+	const color = colordx(authored)
 
 	if (!color.isValid()) {
 		return {
@@ -47,7 +47,7 @@ export function convert(authored: string): NormalizedColorWithAuthored {
 		}
 	}
 
-	let hsl = color.toHsl(HSL_PRECISION)
+	const hsl = color.toHsl(HSL_PRECISION)
 
 	return {
 		hue: hsl.h,
@@ -107,7 +107,7 @@ export type ColorGroupName = (typeof COLOR_GROUP_NAMES)[number]
  * NB: heavily relies on magic numbers. All done by eye so will probably need tweaking from time to time.
  */
 function _color_group(color: NormalizedColor): ColorGroup {
-	let { hue, saturation, lightness } = color
+	const { hue, saturation, lightness } = color
 	if (saturation < 10) {
 		return GRAY
 	}
@@ -219,8 +219,8 @@ function sort_group_fn(
  * Compare two colors to determine which one is sorted first.
  */
 export function compare(a: NormalizedColorWithAuthored, b: NormalizedColorWithAuthored): number {
-	let group_a = _color_group(a)
-	let group_b = _color_group(b)
+	const group_a = _color_group(a)
+	const group_b = _color_group(b)
 
 	if (group_a === group_b) {
 		return sort_group_fn(a, b, group_a)
@@ -234,8 +234,8 @@ export function compare(a: NormalizedColorWithAuthored, b: NormalizedColorWithAu
  * @example ['red', 'yellow'].sort(sort_fn)
  */
 export function sort_fn(a: string, b: string): number {
-	let color_a = convert(a)
-	let color_b = convert(b)
+	const color_a = convert(a)
+	const color_b = convert(b)
 
 	return compare(color_a, color_b)
 }
