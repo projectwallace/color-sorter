@@ -39,24 +39,24 @@
 		"test:coverage": "vitest run --coverage",
 		"build": "tsdown",
 		"check": "tsc --noEmit",
-		"lint": "oxlint; oxfmt --check",
-		"format": "oxfmt",
-		"knip": "knip"
+		"lint": "oxlint && oxfmt --check",
+		"knip": "knip",
+		"precommit": "pnpm test --run && pnpm check && pnpm lint && pnpm knip"
 	},
 	"dependencies": {
 		"@colordx/core": "^7.3.0"
 	},
 	"devDependencies": {
-		"@projectwallace/preset-oxlint": "^0.0.11",
-		"@vitest/coverage-v8": "^5.0.3",
-		"knip": "^6.41.0",
-		"oxfmt": "^0.80.0",
-		"oxlint": "^1.87.0",
+		"@projectwallace/preset-oxlint": "^0.0.13",
+		"@vitest/coverage-v8": "^5.1.2",
+		"knip": "^6.49.0",
+		"oxfmt": "^0.81.0",
+		"oxlint": "^1.96.0",
 		"publint": "^0.3.25",
 		"tsdown": "^0.23.1",
 		"typescript": "7.0.2",
-		"vite": "^8.3.4",
-		"vitest": "^5.0.3"
+		"vite": "^8.4.0",
+		"vitest": "^5.1.2"
 	},
 	"engines": {
 		"node": ">=18.0.0"
